@@ -71,7 +71,7 @@ function ExplorePokemon() {
     const cleanQuery = search.trim().toLowerCase();
 
     if (!cleanQuery) return baseList;
-    return baseList.filter((name) => name.includes(cleanQuery));
+    return baseList.filter((name) => name.startsWith(cleanQuery));
   }, [allNames, typeNames, search]);
 
   // Reset back to page 1 when search or type changes
@@ -211,6 +211,29 @@ function ExplorePokemon() {
           })}
         </div>
       )}
+
+      {/* Pagination Footer */}
+      <footer className={styles.pagination}>
+        <button
+          type="button"
+          disabled={page <= 1 || loading}
+          onClick={() => setPage((p) => p - 1)}
+        >
+          ← Previous
+        </button>
+
+        <span>
+          Page {page} of {totalPages} ({matchingNames.length} Pokémon)
+        </span>
+
+        <button
+          type="button"
+          disabled={page >= totalPages || loading}
+          onClick={() => setPage((p) => p + 1)}
+        >
+          Next →
+        </button>
+      </footer>
       </main>
     </>
   )
