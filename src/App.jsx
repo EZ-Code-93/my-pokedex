@@ -4,7 +4,7 @@ import { getTrainerName, saveTrainerName } from './services/storageService'
 import Home from './pages/Home.jsx'
 import PokeDex from './pages/PokeDex.jsx'
 import ExplorePokemon from './pages/ExplorePokemon.jsx'
-import BuildYourTeam from './pages/BuildYourTeam.jsx'
+import YourTeam from './pages/YourTeam.jsx'
 import './App.css'
 
 function App() {
@@ -21,7 +21,7 @@ function App() {
         <Route path="/pokedex" element={<PokeDex />} />
         <Route path="/pokedex/:name" element={<PokeDex />} />
         <Route path="/explore" element={<ExplorePokemon />} />
-        <Route path="/build" element={<BuildYourTeam />} />
+        <Route path="/build" element={<YourTeam />} />
       </Routes>
   )
 }
