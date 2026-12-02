@@ -81,9 +81,90 @@ function PokeDex() {
   return (
     <>
       <NavBar />
-      <div className={styles.pokedex}>
-        <h1>PokéDex</h1>
+      <main className={styles.pageWrapper}>
+      {/* Outer Red Pokédex Casing */}
+      <div className={styles.pokedexShell}>
+        {/* Interior Pokédex Screen */}
+        <div className={styles.pokedexScreen}>
+          {loading && <p>Scanning PokéDex database...</p>}
+          {error && <p className={styles.error}>{error}</p>}
+
+          {!loading && !error && pokemon && (
+            <div className={styles.screenContent}>
+              <div className={styles.topRow}>
+                <img src={pokemon.sprite} alt={pokemon.name} className={styles.sprite} />
+                <div>
+                  <h2>#{pokemon.id} {pokemon.name.toUpperCase()}</h2>
+                  <p>Types: {pokemon.types.join(" / ")}</p>
+
+                  <button
+                    type="button"
+                    onClick={handleAddToTeam}
+                    disabled={isOnTeam || teamIds.length >= 6}
+                  >
+                    {isOnTeam ? "On Your Team" : "+ Add to Team"}
+                  </button>
+                  {teamFeedback && <p className={styles.feedback}>{teamFeedback}</p>}
+                </div>
+              </div>
+
+              {/* Base Stats Bars */}
+              <div className={styles.statsSection}>
+                <h3>Base Stats</h3>
+                {pokemon.stats.map((s) => (
+                  <div key={s.name} className={styles.statRow}>
+                    <span>{s.name}: {s.value}</span>
+                    <div className={styles.barTrack}>
+                      <div
+                        className={styles.barFill}
+                        style={{ width: `${Math.min(100, (s.value / 255) * 100)}%` }}
+                      />
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Weaknesses & Evolutions */}
+              <div className={styles.extraInfo}>
+                <div>
+                  <h4>Weaknesses</h4>
+                  <p>{weaknesses.map((w) => `${w.type} (${w.multiplier}x)`).join(", ") || "None"}</p>
+                </div>
+
+                <div>
+                  <h4>Evolutions</h4>
+                  <div className={styles.evoRow}>
+                    {evolutions.map((evo) => (
+                      <button
+                        key={evo.id}
+                        type="button"
+                        onClick={() => {
+                          setQuery(evo.name);
+                          navigate(`/pokedex/${evo.name}`);
+                        }}
+                      >
+                        {evo.name}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* Bottom Pokédex Control Panel */}
+        <form onSubmit={handleSearchSubmit} className={styles.controlPanel}>
+          <input
+            type="text"
+            placeholder="Enter Pokémon name or ID..."
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+          />
+          <button type="submit">Search</button>
+        </form>
       </div>
+    </main>
     </>
   )
 }
