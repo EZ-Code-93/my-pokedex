@@ -1,22 +1,26 @@
+import { useState } from 'react'
+import { getTrainerName, saveTrainerName } from '../services/storageService'
 import styles from '../styles/Home.module.css'
 import Header from '../components/Header'
-import { useState } from 'react'
 import NavBar from '../components/NavBar';
 
-function Home({ user, onUpdateUser }) {
+function Home() {
   const [inputName, setInputName] = useState("");
+  const [user, setUser] = useState(() => getTrainerName());
 
   function handleSubmit(e) {
     e.preventDefault();
     const trimmed = inputName.trim();
     if (!trimmed) return;
 
-    onUpdateUser(trimmed);
+    setUser(trimmed);
+    saveTrainerName(trimmed);
     setInputName("");
   }
 
   function handleResetTrainer() {
-    onUpdateUser("");
+    setUser("");
+    saveTrainerName("");
   }
 
   if (user) {
