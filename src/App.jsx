@@ -1,14 +1,21 @@
+import { useState } from 'react'
 import { Routes, Route } from 'react-router'
-import './App.css'
+import { getTrainerName, saveTrainerName } from './services/storageService'
 import Home from './pages/Home.jsx'
+import './App.css'
 
 function App() {
+  const [user, setUser] = useState(() => getTrainerName());
 
+  function handleUpdateUser(newName) {
+    setUser(newName);
+    saveTrainerName(newName);
+  }
 
   return (
-    <Routes>
-      <Route path="/" element={<Home />} />
-    </Routes>
+      <Routes>
+        <Route path="/" element={<Home user={user} onUpdateUser={handleUpdateUser} />} />
+      </Routes>
   )
 }
 
