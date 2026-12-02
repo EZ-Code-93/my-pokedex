@@ -130,9 +130,40 @@ function ExplorePokemon() {
   return (
     <>
       <NavBar />
-      <div className={styles.explore}>
-        <h1>Explore Pokémon</h1>
-      </div>
+      
+      <main className={styles.container}>
+      <header className={styles.header}>
+        <div>
+          <h1>Explore Pokémon</h1>
+          <p>
+            Team Slots Filled: <strong>{teamIds.length} / 6</strong>
+          </p>
+        </div>
+
+        {/* Search & Type Controls */}
+        <div className={styles.controls}>
+          <input
+            type="text"
+            placeholder="Search by name..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            className={styles.searchInput}
+          />
+
+          <select
+            value={selectedType}
+            onChange={(e) => setSelectedType(e.target.value)}
+            className={styles.typeSelect}
+          >
+            {POKEMON_TYPES.map((type) => (
+              <option key={type} value={type}>
+                {type === "all" ? "All Types" : type.toUpperCase()}
+              </option>
+            ))}
+          </select>
+        </div>
+      </header>
+      </main>
     </>
   )
 }
