@@ -79,6 +79,54 @@ function ExplorePokemon() {
     setPage(1);
   }, [search, selectedType]);
 
+  // 4. Fetch card details for the current 20-Pokémon page slice
+  const totalPages = Math.max(1, Math.ceil(matchingNames.length / PAGE_SIZE));
+
+  useEffect(() => {
+    if (allNames.length === 0) return;
+
+    const controller = new AbortController();
+    const startIndex = (page - 1) * PAGE_SIZE;
+    const pageSlice = matchingNames.slice(startIndex, startIndex + PAGE_SIZE);
+
+    if (pageSlice.length === 0) {
+      setCards([]);
+      setLoading(false);
+      return;
+    }
+
+    setLoading(true);
+    setError(null);
+
+    Promise.all(
+      pageSlice.map((name) => fetchPokemonDetails(name, controller.signal))
+    )
+      .then((results) => {
+        if (!controller.signal.aborted) setCards(results);
+      })
+      .catch((err) => {
+        if (err.name !== "AbortError") setError(err.message);
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setLoading(false);
+      });
+
+    return () => controller.abort();
+  }, [matchingNames, page, allNames.length]);
+
+  // 5. Draft a Pokémon straight from the discovery grid
+  function handleAddPokemon(pokemon) {
+    const result = addToTeam(pokemon);
+    if (result.success) {
+      setTeamIds(result.team.map((member) => member.id));
+      setStatusBanner(
+        `Added ${pokemon.name.toUpperCase()} (${result.team.length}/6 on team)`
+      );
+    } else {
+      setStatusBanner(result.message);
+    }
+  }
+
   return (
     <>
       <NavBar />
