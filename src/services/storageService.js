@@ -1,3 +1,4 @@
+const API_CACHE_KEY = "pokedex_api_cache_v1";
 const TRAINER_NAME_KEY = "trainer_name";
 
 // --- GENERIC STORAGE HELPERS ---
@@ -19,6 +20,17 @@ export function saveToStorage(key, value) {
   }
 }
 
+// --- API CACHE HELPERS (Used by pokeApi.js) ---
+export function getCachedItem(cacheKey) {
+  const cache = getFromStorage(API_CACHE_KEY, {});
+  return cache[cacheKey] ?? null;
+}
+
+export function setCachedItem(cacheKey, data) {
+  const cache = getFromStorage(API_CACHE_KEY, {});
+  cache[cacheKey] = data;
+  saveToStorage(API_CACHE_KEY, cache);
+}
 
 // --- TRAINER PROFILE HELPERS (Used by Home.jsx) ---
 export function getTrainerName() {
