@@ -163,6 +163,54 @@ function ExplorePokemon() {
           </select>
         </div>
       </header>
+
+      {/* Feedback Banner when adding to team */}
+      {statusBanner && (
+        <div className={styles.banner}>
+          <span>{statusBanner}</span>
+          <Link to="/your-team">View Team →</Link>
+        </div>
+      )}
+
+      {/* Grid Display */}
+      {error && <p className={styles.error}>Error: {error}</p>}
+
+      {loading ? (
+        <p className={styles.statusText}>Loading Pokémon...</p>
+      ) : cards.length === 0 ? (
+        <p className={styles.statusText}>No Pokémon match your search.</p>
+      ) : (
+        <div className={styles.grid}>
+          {cards.map((p) => {
+            const alreadyInTeam = teamIds.includes(p.id);
+            const teamFull = teamIds.length >= 6;
+
+            return (
+              <article key={p.id} className={styles.card}>
+                <span className={styles.dexNumber}>#{p.id}</span>
+                <img src={p.sprite} alt={p.name} className={styles.sprite} />
+                <h3 className={styles.name}>{p.name}</h3>
+                <p className={styles.types}>{p.types.join(" / ")}</p>
+
+                <div className={styles.cardActions}>
+                  <Link to={`/pokedex/${p.name}`} className={styles.inspectBtn}>
+                    PokéDex
+                  </Link>
+
+                  <button
+                    type="button"
+                    onClick={() => handleAddPokemon(p)}
+                    disabled={alreadyInTeam || teamFull}
+                    className={styles.addBtn}
+                  >
+                    {alreadyInTeam ? "In Team" : "+ Team"}
+                  </button>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      )}
       </main>
     </>
   )
