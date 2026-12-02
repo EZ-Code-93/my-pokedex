@@ -19,6 +19,7 @@ function App() {
       <Routes>
         <Route path="/" element={<Home user={user} onUpdateUser={handleUpdateUser} />} />
         <Route path="/pokedex" element={<PokeDex />} />
+        <Route path="/pokedex/:name" element={<PokeDex />} />
         <Route path="/explore" element={<ExplorePokemon />} />
         <Route path="/build" element={<BuildYourTeam />} />
       </Routes>
