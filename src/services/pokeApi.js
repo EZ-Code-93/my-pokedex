@@ -1,6 +1,6 @@
 import { getCachedItem, setCachedItem } from './storageService';
 
-const BASE_URL = "https://pokeapi.co";
+const BASE_URL = "https://pokeapi.co/api/v2";
 
 // Reusable wrapper that checks storageService before calling fetch
 async function cachedFetch(url, signal) {
