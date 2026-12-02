@@ -1,0 +1,10 @@
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background-color: #f8f8f8;
+  margin-bottom: 1rem;
+  border: 5px solid #ccc;
+  border-radius: 10px;
+}
