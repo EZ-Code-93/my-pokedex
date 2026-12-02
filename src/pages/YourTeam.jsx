@@ -15,13 +15,43 @@ function YourTeam() {
 
   // Create an array of 6 slots so empty slots still look like a real PokéBall belt
   const slots = Array.from({ length: 6 }, (_, index) => team[index] || null);
-  
+
   return (
     <>
       <NavBar />
-      <div className={styles.build}>
-        <h1>Build Your Team</h1>
-      </div>
+      <main className={styles.container}>
+        <header>
+          <h1>{trainer}&apos;s Active Roster ({team.length} / 6)</h1>
+          <p>
+            Need more Pokémon? Browse <Link to="/explore">Explore Pokémon</Link> or search the{" "}
+            <Link to="/pokedex">PokéDex</Link>.
+          </p>
+        </header>
+
+        <div className={styles.rosterGrid}>
+          {slots.map((member, index) =>
+            member ? (
+              <div key={member.id} className={styles.filledSlot}>
+                <img src={member.sprite} alt={member.name} />
+                <h3>#{member.id} {member.name.toUpperCase()}</h3>
+                <p>{member.types.join(" / ")}</p>
+  
+                <div className={styles.slotActions}>
+                  <Link to={`/pokedex/${member.name}`}>Stats</Link>
+                  <button type="button" onClick={() => handleRemove(member.id)}>
+                    Release
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <div key={`empty-${index}`} className={styles.emptySlot}>
+                <p>Empty Slot #{index + 1}</p>
+                <Link to="/explore">+ Find Pokémon</Link>
+              </div>
+            )
+          )}
+        </div>
+      </main>
     </>
   )
 }
