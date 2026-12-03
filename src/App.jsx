@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { Routes, Route } from 'react-router'
 import Home from './pages/Home.jsx'
 import PokeDex from './pages/PokeDex.jsx'
