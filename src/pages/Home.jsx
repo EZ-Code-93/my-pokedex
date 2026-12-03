@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { getTrainerName, saveTrainerName } from '../services/storageService'
+import { Link } from 'react-router'
+import { getTrainerName, saveTrainerName, getTeam } from '../services/storageService'
 import styles from '../styles/Home.module.css'
 import Header from '../components/Header'
 import NavBar from '../components/NavBar';
@@ -7,6 +8,7 @@ import NavBar from '../components/NavBar';
 function Home() {
   const [inputName, setInputName] = useState("");
   const [user, setUser] = useState(() => getTrainerName());
+  const [team] = useState(() => getTeam());
 
   function handleSubmit(e) {
     e.preventDefault();
@@ -25,8 +27,7 @@ function Home() {
 
   if (user) {
     return (
-      <>
-        
+      <>     
         <div className={styles.home}>
             <div className={styles.navWrapper}>  
               <NavBar />
@@ -35,6 +36,24 @@ function Home() {
             <div className={styles.resetWrapper}>
               <button onClick={handleResetTrainer}>Reset Trainer</button>
             </div>
+            {/* Circular Team Avatars (only renders if team has members) */}
+            {team.length > 0 && (
+              <section className={styles.teamSection}>
+                <h3>Active Roster</h3>
+                <div className={styles.teamRow}>
+                  {team.map((member) => (
+                    <Link
+                      key={member.id}
+                      to={`/pokedex/${member.name}`}
+                      className={styles.memberCircle}
+                      title={member.name.toUpperCase()}
+                    >
+                      <img src={member.sprite} alt={member.name} />
+                    </Link>
+                  ))}
+                </div>
+              </section>
+            )}
         </div>
       </>
     )
