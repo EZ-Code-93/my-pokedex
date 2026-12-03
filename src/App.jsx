@@ -14,7 +14,7 @@ function App() {
         <Route path="/pokedex" element={<PokeDex />} />
         <Route path="/pokedex/:name" element={<PokeDex />} />
         <Route path="/explore" element={<ExplorePokemon />} />
-        <Route path="/build" element={<YourTeam />} />
+        <Route path="/your-team" element={<YourTeam />} />
       </Routes>
   )
 }
