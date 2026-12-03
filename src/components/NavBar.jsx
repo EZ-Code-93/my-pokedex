@@ -7,7 +7,7 @@ function NavBar() {
       <NavLink to="/">Home</NavLink>
       <NavLink to="/pokedex">PokeDex</NavLink>
       <NavLink to="/explore">Explore-Pokemon</NavLink>
-      <NavLink to="/build">Your-Team</NavLink>
+      <NavLink to="/your-team">Your-Team</NavLink>
     </nav>
   )
 }
