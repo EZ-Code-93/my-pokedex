@@ -129,9 +129,8 @@ function ExplorePokemon() {
 
   return (
     <>
-      <NavBar />
-      
       <main className={styles.container}>
+        <NavBar />
       <header className={styles.header}>
         <div>
           <h1>Explore Pokémon</h1>

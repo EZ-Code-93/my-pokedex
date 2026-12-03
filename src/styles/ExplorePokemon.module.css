@@ -1,0 +1,250 @@
+.container {
+  border: solid 1px #0284c7;
+  border-radius: 10px;
+  box-shadow: inset 0 0 10px #0284c7;
+  flex: 1;
+  min-height: 100dvh;
+  background-color: #12161f;
+  color: #f8fafc;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Header & Filter Controls */
+.header {
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid #1e293b;
+}
+
+.header h1 {
+  margin: 0 0 0.25rem 0;
+  font-size: 1.85rem;
+  color: #38bdf8;
+}
+
+.header p {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 0.95rem;
+}
+
+.header strong {
+  color: #4ade80;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.searchInput,
+.typeSelect {
+  padding: 0.65rem 0.95rem;
+  border-radius: 8px;
+  border: 1px solid #334155;
+  background-color: #0f172a;
+  color: #f8fafc;
+  font-size: 0.95rem;
+}
+
+.searchInput {
+  min-width: 240px;
+}
+
+.searchInput:focus,
+.typeSelect:focus {
+  outline: none;
+  border-color: #38bdf8;
+}
+
+/* Team Added Feedback Banner */
+.banner {
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  background-color: rgba(34, 197, 94, 0.15);
+  border: 1px solid #22c55e;
+  color: #86efac;
+  padding: 0.75rem 1.25rem;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.95rem;
+}
+
+.banner a {
+  color: #4ade80;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.banner a:hover {
+  text-decoration: underline;
+}
+
+/* Responsive Card Grid */
+.grid {
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 1.25rem;
+}
+
+.card {
+  position: relative;
+  background: linear-gradient(160deg, #1e293b 0%, #0f172a 100%);
+  border: 1px solid #334155;
+  border-radius: 14px;
+  padding: 1.25rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: #38bdf8;
+  box-shadow: 0 10px 24px rgba(56, 189, 248, 0.15);
+}
+
+.dexNumber {
+  align-self: flex-end;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #64748b;
+}
+
+.sprite {
+  width: 115px;
+  height: 115px;
+  object-fit: contain;
+  margin: 0.25rem 0 0.75rem 0;
+}
+
+.name {
+  margin: 0 0 0.25rem 0;
+  font-size: 1.15rem;
+  text-transform: capitalize;
+  color: #f8fafc;
+}
+
+.types {
+  margin: 0 0 1rem 0;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #38bdf8;
+}
+
+/* Card Action Buttons */
+.cardActions {
+  margin-top: auto;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.inspectBtn,
+.addBtn {
+  padding: 0.5rem 0.6rem;
+  border-radius: 7px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.inspectBtn {
+  background-color: #1e293b;
+  color: #e2e8f0;
+  border: 1px solid #475569;
+  text-decoration: none;
+}
+
+.inspectBtn:hover {
+  background-color: #334155;
+}
+
+.addBtn {
+  background-color: #0284c7;
+  color: #ffffff;
+  border: none;
+}
+
+.addBtn:hover:not(:disabled) {
+  background-color: #0369a1;
+}
+
+.addBtn:disabled {
+  background-color: #1e293b;
+  color: #64748b;
+  border: 1px solid #334155;
+  cursor: not-allowed;
+}
+
+/* Status & Error Messages */
+.statusText {
+  text-align: center;
+  color: #94a3b8;
+  font-size: 1.1rem;
+  margin: 3rem 0;
+}
+
+.error {
+  text-align: center;
+  color: #f87171;
+  font-weight: 600;
+}
+
+/* Pagination Footer */
+.pagination {
+  max-width: 1200px;
+  width: 100%;
+  margin: auto auto 0 auto;
+  padding-top: 1.25rem;
+  border-top: 1px solid #1e293b;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.25rem;
+  font-size: 0.95rem;
+  color: #cbd5e1;
+}
+
+.pagination button {
+  padding: 0.55rem 1.1rem;
+  border-radius: 8px;
+  border: 1px solid #334155;
+  background-color: #0f172a;
+  color: #f8fafc;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pagination button:hover:not(:disabled) {
+  border-color: #38bdf8;
+  color: #38bdf8;
+}
+
+.pagination button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
