@@ -18,8 +18,8 @@ function YourTeam() {
 
   return (
     <>
-      <NavBar />
       <main className={styles.container}>
+        <NavBar />
         <header>
           <h1>{trainer}&apos;s Active Roster ({team.length} / 6)</h1>
           <p>
