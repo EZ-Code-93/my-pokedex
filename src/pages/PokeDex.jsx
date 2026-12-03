@@ -80,8 +80,8 @@ function PokeDex() {
   
   return (
     <>
-      <NavBar />
       <main className={styles.pageWrapper}>
+        <NavBar />
       {/* Outer Red Pokédex Casing */}
       <div className={styles.pokedexShell}>
         {/* Interior Pokédex Screen */}
