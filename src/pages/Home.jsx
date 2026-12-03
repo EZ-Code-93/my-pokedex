@@ -28,11 +28,11 @@ function Home() {
       <>
         
         <div className={styles.home}>
-            <div>  
+            <div className={styles.navWrapper}>  
               <NavBar />
             </div>
           <Header user={user} />
-            <div className={styles.formCard}>
+            <div className={styles.resetWrapper}>
               <button onClick={handleResetTrainer}>Reset Trainer</button>
             </div>
         </div>
