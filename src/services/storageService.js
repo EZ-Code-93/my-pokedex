@@ -1,4 +1,4 @@
-const API_CACHE_KEY = "pokedex_api_cache_v1";
+const API_CACHE_KEY = "pokedex_api_cache";
 const TRAINER_NAME_KEY = "trainer_name";
 const TEAM_KEY = "pokedex_user_team";
 

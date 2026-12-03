@@ -2,6 +2,7 @@
   min-height: 100dvh;
   border: solid 1px #0284c7;
   border-radius: 10px;
+  box-shadow: inset 0 0 10px #0284c7;
   background: radial-gradient(circle at top, #172033 0%, #12161f 70%);
   color: #f8fafc;
   display: flex;
@@ -16,7 +17,7 @@
   max-width: 1100px;
 }
 
-/* Trainer Registration Form & Logged-In Action Card */
+/* Trainer Reset Button Card */
 .resetWrapper {
   width: 100%;
   max-width: 440px;
@@ -34,6 +35,7 @@
   text-align: center;
 }
 
+/* Trainer Registration Form */
 .formCard {
   width: 100%;
   max-width: 440px;
