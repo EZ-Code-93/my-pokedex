@@ -161,3 +161,10 @@ some of the challenges I faced in this build were:
 - Minimizing the data returned so that all 1300+ pokemon could be fetched and stored without surpassing the storage limits
 - Making sure that all fetched data was stored and repeated calls returned the stored data instead of re-fetching the item so I could stay compliant with pokeAPI regulations
 
+Plans for the future:
+- Currently all the filter and search logic is held within ExplorePokemon.jsx which makes the files quite verbose. I would like to at some point move those functions into their own filter and search file and import them into ExplorePokemon to align with the modular layout of the application.
+- I would like to set up password and authentication flows to the entry portal
+- It would be cool to allow users to interact with one another. They could battle each other with their teams one matchup at a time and based on the collective damage determine the victor.
+- It would also be cool to set up messaging between users. Maybe integrate a discord api and link it to a chat page so trainers could communicate and coordinate battles.
+- Set up an awards system and a user profile page where users could display the trophies that they have earned from battles.
+- Integrate a full postgre database for a larger dataset collection
