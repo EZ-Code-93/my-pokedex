@@ -6,7 +6,7 @@
   min-height: 100dvh;
   background-color: #12161f;
   color: #f8fafc;
-  padding: 2rem;
+  padding-bottom: 2rem;
   display: flex;
   flex-direction: column;
   gap: 2rem;

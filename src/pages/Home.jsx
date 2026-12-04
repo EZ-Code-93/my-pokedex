@@ -28,10 +28,8 @@ function Home() {
   if (user) {
     return (
       <>     
-        <div className={styles.home}>
-            <div className={styles.navWrapper}>  
-              <NavBar />
-            </div>
+        <div className={styles.home}>              
+              <NavBar />           
           <Header user={user} />
             <div className={styles.resetWrapper}>
               <button onClick={handleResetTrainer}>Reset Trainer</button>
